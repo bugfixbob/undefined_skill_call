@@ -1,6 +1,6 @@
 module Termination where
 
-open import Data.Nat using (ℕ; zero; suc; _<_)
+open import Data.Nat using (ℕ; zero; suc; _<_; _>_)
 open import Data.Nat.Properties using (n<1+n)
 open import Data.Product using (_×_; _,_)
 open import Induction.WellFounded using (Acc; acc; WellFounded)

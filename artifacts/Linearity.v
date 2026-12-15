@@ -1,4 +1,4 @@
-Require Import List Arith.
+Require Import List Arith Lia.
 Import ListNotations.
 
 Inductive Mark : Type :=

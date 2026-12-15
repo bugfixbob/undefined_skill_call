@@ -34,31 +34,37 @@ module dual_thread_reading {
 
   // Located is a sink: the differential removes from pending and adds to
   // located, and no action reverses that. Set difference, matching TLA+.
-  action differential = all {
-    phase == Read,
-    nondet s = pending.oneOf(),
-    pending' = pending.exclude(Set(s)),
-    located' = located.union(Set(s)),
-    phase' = Link,
-    timeFrame' = timeFrame,
-    retentionCap' = retentionCap,
-    governor' = governor,
+  action differential = {
+    nondet s = pending.oneOf()
+    all {
+      phase == Read,
+      pending' = pending.exclude(Set(s)),
+      located' = located.union(Set(s)),
+      phase' = Link,
+      timeFrame' = timeFrame,
+      retentionCap' = retentionCap,
+      governor' = governor,
+    }
   }
 
-  action overflow = all {
-    phase == Check,
-    timeFrame > retentionCap,
-    governor' = Caller,
-    retentionCap' = 1.to(MaxRetention).oneOf(),
-    phase' = Overflow,
-    pending' = pending,
-    located' = located,
-    timeFrame' = timeFrame,
+  action overflow = {
+    nondet newCap = 1.to(MaxRetention).oneOf()
+    all {
+      phase == Check,
+      timeFrame > retentionCap,
+      governor' = Caller,
+      retentionCap' = newCap,
+      phase' = Overflow,
+      pending' = pending,
+      located' = located,
+      timeFrame' = timeFrame,
+    }
   }
 
   action terminate = all {
     phase == Check,
     pending == Set(),
+    pending' = pending,
     phase' = Done,
     located' = located,
     timeFrame' = timeFrame,
@@ -66,7 +72,7 @@ module dual_thread_reading {
     governor' = governor,
   }
 
-  action step = segment or differential or overflow or terminate
+  action step = any { segment, differential, overflow, terminate }
 
   temporal sinkInvariant = always(located.intersect(pending) == Set())
   temporal storeBound = always(governor == Store implies timeFrame <= retentionCap)
