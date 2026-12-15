@@ -1,6 +1,6 @@
 # undefined_skill_call
 
-> One-line description of what this project does.
+> Skill artifacts for `claim-reading-under-frame` v1.1.0: a reading procedure for claims that resist ordinary evaluation (aphorisms, metaphors, mixed observation and interpretation, claims used as authority). It separates frame from finding, then reads the claim along two axes at once.
 
 ## Overview
 
@@ -23,10 +23,11 @@ cd undefined_skill_call
 
 ```
 .
-├── docs/        # Documentation and notes
-├── src/         # Source code
-├── tests/       # Tests
-└── README.md
+├── skill.yaml       # Manifest. The spine. Every artifact is referenced here by ID
+├── CONFLICTS.md     # Unresolved matter, cross-artifact conflicts, open questions
+├── artifacts/       # Ten formal and executable artifacts, one property each
+├── tests/           # Property tests cross-checking the artifacts empirically
+└── docs/            # Documentation and notes
 ```
 
 ## Contributing
