@@ -1,0 +1,183 @@
+# ============================================================================
+# claim-reading-under-frame — skill manifest
+# Repository: undefined_skill_call
+# ============================================================================
+
+skill:
+  name: claim-reading-under-frame
+  version: 1.1.0
+  supersedes: 1.0.0
+  status: draft_unverified
+  premise: >
+    Measure is prior to substance. A claim is what its terms permit, not what
+    its cadence suggests.
+  rule: "Separate frame from finding before responding to either."
+  invoke_when:
+    - claim is abstract, metaphorical, or aphoristic
+    - claim mixes observation with interpretation
+    - cadence is doing more work than the terms
+    - claim is being used as authority rather than as input
+
+authority:
+  root: recursive_reading
+  may_invoke: [base_procedure, self_with_stable_root]
+  may_not: [redefine_rationals, persist_beyond_session]
+
+# ----------------------------------------------------------------------------
+threads:
+  A:
+    name: root_reading
+    axis: bivalent
+    directions: [face_value, adversarial]
+    terminates_in: verdict
+  B:
+    name: root_re_conditional
+    axis: non_bivalent
+    state: intentional_agnostic
+    operation: differential_speculation
+    terminates_in: located_tension
+  differential:
+    rule: never_average
+    outcomes:
+      univocal:   {A: verdict,    B: no_tension}
+      located:    {A: verdict,    B: tension}
+      structural: {A: no_verdict, B: agnostic_holds}
+  why_two_axes: >
+    A and B sit on different axes, not opposite ends of one. A evaluates;
+    B refuses to. The differential therefore reports what the agnostic thread
+    sees that the evaluative thread structurally cannot.
+
+# ----------------------------------------------------------------------------
+boundaries:
+  segmentation:
+    defined_by: punctuation
+    cost: low
+    scope: local
+    marks:
+      ".": closure
+      ",": attachment
+      "?": request_not_claim
+      "!": emphasis_load
+      ";": unnamed_relation
+      ":": specification
+  governance:
+    defined_by: [context, textual_structure]
+    cost: high
+    scope: global
+    detector: null          # C3 — definition without mechanism
+  misalignment:
+    status: finding
+    meaning: a segment straddles a governance boundary
+    note: forbidding straddle would be a modeling error
+
+# ----------------------------------------------------------------------------
+statuses:
+  verified:      {citable: true,  test: "could name the measurement"}
+  supported:     {citable: true,  test: "evidence exists, alternatives survive"}
+  contested:     {citable: true,  test: "both sides nameable, neither wins"}
+  coherent:      {citable: false, test: "no test could refute", note: frame_not_finding}
+  not_supported: {citable: false, test: "mechanism wrong even if shape right"}
+  contradicted:  {citable: false, test: "evidence runs against"}
+  incoherent:    {citable: false, test: "terms cannot bear the claim"}
+  derived:       {citable: false, test: "implied by set, not stated", risk: laundering}
+  located:       {citable: false, test: "two readings survive; tension is the finding"}
+  no_status:     {citable: false, test: "ladder does not apply"}
+
+# ----------------------------------------------------------------------------
+rationals:
+  anchor: default_unappended_reasoning_modes
+  redefinable_from_inside: false
+  auditable_from_inside: false      # C2 — strength and cost are the same property
+  checks:
+    R1: {name: status_assigned, test: "every segment labelled, or explicit no_status"}
+    R2: {name: boundary_stated, test: "every answer names where it stops holding"}
+    R3: {name: frame_separated, test: "no unfalsifiable claim cited as evidence"}
+    R4: {name: reference_check,  test: "output points at objective, not prior output"}
+
+# ----------------------------------------------------------------------------
+termination:
+  motive: novelty
+  fast_path: hash_stability
+  comparison_set: null              # C1 — session DAG or full corpus?
+  rule: >
+    Stop when no novel content. If root is stable and a rational still fails,
+    the failure is in the rationals; escalate rather than loop.
+
+# ----------------------------------------------------------------------------
+measure:
+  premise: lexicographic_ordering
+  components: [pending, located]
+  rank: [pending, located]
+  establishes: [drain_termination, real_transition_modelled]
+  withholds: [located_unbounded, p_zero_fiber_ungoverned, open_process_termination]
+  located_regime: "p = 0, l free — outside the measure's reach"
+  residual: [X9, X10]
+
+# ----------------------------------------------------------------------------
+retention:
+  scope: session
+  unit: time_frame
+  overflow:
+    trigger: time_frame > retention_cap
+    authority_moves_to: caller
+    caller_appends: stateless_sessionless_store
+    effect: restructure_active_memory
+    direction: outward
+    capacity: bidirectional
+  guarantee: "store cannot hold authority: it has no container for it"
+
+# ----------------------------------------------------------------------------
+principle:
+  commensuration_refusal:
+    statement: "Non-commensurable quantities are ranked, never summed."
+    instances:
+      - {site: differential, ranks: [thread_A, thread_B],       refuses: midpoint}
+      - {site: boundaries,   ranks: [segmentation, governance], refuses: equivalence}
+      - {site: measure,      ranks: [pending, located],         refuses: sum}
+    note: >
+      Lexicographic order is the general form; the measure is its only
+      mechanically checkable instance.
+
+# ----------------------------------------------------------------------------
+artifacts:
+  - {id: A1, lang: tla+,   path: artifacts/DualThreadReading.tla,    carries: [lifecycle, overflow, safety, liveness], mechanism: temporal_logic, verified: false}
+  - {id: A2, lang: quint,  path: artifacts/dual_thread_reading.qnt,  carries: [executable_model, sink_invariant, store_bound], mechanism: simulation, verified: false}
+  - {id: A3, lang: alloy,  path: artifacts/dual_thread_reading.als,  carries: [dag, dedup, boundary_misalignment], mechanism: model_finding, verified: false}
+  - {id: A4, lang: lean4,  path: artifacts/Status.lean,              carries: [status_lattice, citability, sink_preservation], mechanism: dependent_types, verified: false}
+  - {id: A5, lang: coq,    path: artifacts/Linearity.v,              carries: [node_linearity], mechanism: structural_induction, verified: false}
+  - {id: A6, lang: agda,   path: artifacts/Termination.agda,         carries: [well_founded_termination], mechanism: totality_checking, verified: false}
+  - {id: A7, lang: dafny,  path: artifacts/Overflow.dfy,             carries: [overflow_contract, capacity_adjustment], mechanism: contract_verification, verified: false}
+  - {id: A8, lang: rust,   path: artifacts/authority.rs,             carries: [linear_authority, structural_acyclicity, structural_dedup], mechanism: ownership, verified: false}
+  - {id: A9, lang: python, path: artifacts/reference.py,             carries: [executable_spec], mechanism: reference, verified: false}
+  - {id: A10, lang: python, path: tests/test_reference.py,           carries: [property_tests], mechanism: hypothesis, verified: false}
+
+# ----------------------------------------------------------------------------
+conflicts:
+  X1: {status: open,   about: acyclicity,   detail: "checked invariant (TLA+/Alloy) vs structural guarantee (Rust) vs insertion precondition (Python)"}
+  X2: {status: open,   about: dedup,        detail: "four mechanisms; only Rust's is load-bearing for termination"}
+  X3: {status: open,   about: termination,  detail: "fairness liveness vs measure decrease vs hash stability may disagree"}
+  X4: {status: open,   about: explosion_bound, detail: "Coq bounds nodes only; edge bound under fan-out unstated"}
+  X5: {status: open,   about: citability,   detail: "coherent is load-bearing and non-citable"}
+  X6: {status: open,   about: store_authority, detail: "Dafny permits store governance within retention; Rust forbids it entirely"}
+  X7: {status: premised, about: agda_measure, premise: lexicographic_ordering, residual: X9}
+  X8: {status: closed, about: erase_vs_filter, detail: "filter is normative; erase sound only under Nodup; TLA+/Quint agree with filter"}
+  X9: {status: open,   about: secondary_component_governance, detail: "second component never governs; the one candidate regime is p = 0, which the measure cannot govern"}
+  X10: {status: open,  about: rank_justification, detail: "pending primary is assumed, not derived; inverting the rank governs drift and leaves the drain ungoverned"}
+
+design_conflicts:
+  C1: {status: open, about: novelty_comparison_set}
+  C2: {status: open, about: external_anchor_unauditable}
+  C3: {status: open, about: governance_boundary_detector}
+  C4: {status: open, about: frame_capture}
+  C5: {status: open, about: absence_blindness}
+  C6: {status: open, about: reopening_located_tension}
+
+# ----------------------------------------------------------------------------
+failure_modes:
+  explosion:         {repair: "segment, do not multiply marks"}
+  self_reference:    {repair: "fix R1-R4 before the loop starts"}
+  laundering:        {repair: "label Derived at creation"}
+  frame_capture:     {repair: "periodic external reference check"}
+  absence_blindness: {repair: "absence sweep over load-bearing claims only"}
+  apophenia:         {repair: "state the relation and its evidence, or downgrade to hypothesis"}
+  absence_inflation: {repair: "test whether any present claim depends on the gap"}
