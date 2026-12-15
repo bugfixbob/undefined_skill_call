@@ -41,7 +41,9 @@ pub struct Store {
 
 impl Store {
     pub fn new() -> Self {
-        Store { nodes: HashMap::new() }
+        Store {
+            nodes: HashMap::new(),
+        }
     }
 
     /// Content-addressed insert. Dedup is structural: identical content and

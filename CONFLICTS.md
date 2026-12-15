@@ -1,25 +1,16 @@
 # Conflicts
 
-Unresolved matter from `skill.yaml`. Status is as the manifest states it (v1.1.0, draft_unverified).
+Unresolved matter for the `claim-reading-under-frame` artifact set. Nothing here is resolved. This file is the record of what the artifact set does not settle.
 
-## Cross-artifact conflicts
-
-- `X1`: {status: open,   about: acyclicity,   detail: "checked invariant (TLA+/Alloy) vs structural guarantee (Rust) vs insertion precondition (Python)"}
-- `X2`: {status: open,   about: dedup,        detail: "four mechanisms; only Rust's is load-bearing for termination"}
-- `X3`: {status: open,   about: termination,  detail: "fairness liveness vs measure decrease vs hash stability may disagree"}
-- `X4`: {status: open,   about: explosion_bound, detail: "Coq bounds nodes only; edge bound under fan-out unstated"}
-- `X5`: {status: open,   about: citability,   detail: "coherent is load-bearing and non-citable"}
-- `X6`: {status: open,   about: store_authority, detail: "Dafny permits store governance within retention; Rust forbids it entirely"}
-- `X7`: {status: premised, about: agda_measure, premise: lexicographic_ordering, residual: X9}
-- `X8`: {status: closed, about: erase_vs_filter, detail: "filter is normative; erase sound only under Nodup; TLA+/Quint agree with filter"}
-- `X9`: {status: open,   about: secondary_component_governance, detail: "second component never governs; the one candidate regime is p = 0, which the measure cannot govern"}
-- `X10`: {status: open,  about: rank_justification, detail: "pending primary is assumed, not derived; inverting the rank governs drift and leaves the drain ungoverned"}
-
-## Design conflicts
-
-- `C1`: {status: open, about: novelty_comparison_set}
-- `C2`: {status: open, about: external_anchor_unauditable}
-- `C3`: {status: open, about: governance_boundary_detector}
-- `C4`: {status: open, about: frame_capture}
-- `C5`: {status: open, about: absence_blindness}
-- `C6`: {status: open, about: reopening_located_tension}
+| ID | Status | About | Detail |
+|---|---|---|---|
+| X1 | open | Acyclicity | Checked invariant (TLA+, Alloy) vs structural guarantee (Rust) vs insertion precondition (Python). Three mechanisms, one property. Which is normative? A structural guarantee is stronger but constrains the API; a checked invariant is weaker but permits arbitrary construction. |
+| X2 | open | Dedup | Four mechanisms: action precondition (TLA+), fact (Alloy), `or_insert_with` (Rust), `setdefault` (Python). Only Rust's is load-bearing for termination. |
+| X3 | open | Termination | Fairness-based liveness (TLA+) vs measure decrease (Agda) vs hash stability (Python). These can disagree. A system may satisfy one and not the others, and nothing in the set says which governs. |
+| X4 | open | Explosion bound | Coq bounds nodes by marks. Edges are superlinear under fan-out. The edge bound is unstated and may not be linear. |
+| X5 | open | Citability | Lean makes `coherent` non-citable. The base skill treats frames as load-bearing. A frame is load-bearing and non-citable — coherent, but it means the most important status is the one that cannot be cited. |
+| X6 | open | Store authority | Dafny permits store governance within retention. Rust forbids it entirely. Likely a role/capability distinction rather than a contradiction, but neither artifact establishes that reading. |
+| X7 | premised | Agda measure | Resolved to a premise, not a solution. Lexicographic ordering on `(pending, located)`. Establishes drain termination and models the real transition. Withholds three things — see X9. |
+| X8 | closed | `erase` vs `filter` | `filter` is normative. `erase` is sound only under `Nodup`. TLA+ (`pending \ {s}`) and Quint (`pending.exclude(Set(s))`) use set difference, which is `filter` semantics. Lean now agrees. |
+| X9 | open | Secondary component governance | A lexicographic order whose second component never governs is a unary measure wearing a pair. The premise earns its name only if `located` becomes primary somewhere. The one candidate regime is `p = 0` — which is also the regime the measure cannot govern. Question: under what condition does `located` govern? |
+| X10 | open | Rank justification | `pending` primary is assumed, not derived. Inverting the rank governs the drift regime and leaves the drain ungoverned. The premise does not choose. |
